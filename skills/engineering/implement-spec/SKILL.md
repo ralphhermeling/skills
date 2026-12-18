@@ -14,7 +14,9 @@ The tickets are not a list of steps. They are a **task graph** with blocking rel
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+**Implementer subagents** run in the background, as many at once as the host's **budget** allows.
+
+The **budget** is how much this machine can run at once: implementer subagents, builds, test runs, simulators and emulators. Read it from the repo's agent docs (`AGENTS.md`, `CLAUDE.md` and what they point to), including the build wrapper they name. Where they name none, run 3 implementers and tell the user. Put the budget in every implementer's brief, as numbers and commands. When the machine is swapping or builds slow down, pause the newest implementer and start no new one until it recovers.
 
 ## Steps
 
@@ -31,7 +33,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** on the new tickets, as far as the **budget** allows.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
 
